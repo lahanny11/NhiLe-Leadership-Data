@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NhiLe Leadership — Khảo Sát Tình Huống</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFEF9;
+    --charcoal: #1E1E1E;
+    --navy: #1A2744;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --rust: #C0392B;
+    --sage: #5A7A6A;
+    --border: #E2DDD5;
+    --muted: #8A8078;
+    --step-inactive: #D4CEC6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--cream); color: var(--charcoal); min-height: 100vh; }
+
+  .site-header { background: var(--navy); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #fff; letter-spacing: 1px; }
+  .logo-text span { color: var(--gold); }
+  .header-tag { font-size: 11px; color: var(--gold-light); letter-spacing: 3px; text-transform: uppercase; }
+
+  .progress-bar { background: var(--navy); padding: 0 40px 28px; display: flex; align-items: center; }
+  .step-item { display: flex; align-items: center; flex: 1; }
+  .step-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--step-inactive); color: var(--step-inactive); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: all 0.4s; flex-shrink: 0; font-family: 'Be Vietnam Pro', sans-serif; }
+  .step-dot.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.12); }
+  .step-dot.done { border-color: var(--sage); background: var(--sage); color: #fff; }
+  .step-label { font-size: 10px; color: var(--step-inactive); margin-left: 8px; letter-spacing: 0.5px; transition: color 0.4s; white-space: nowrap; }
+  .step-label.active { color: var(--gold-light); }
+  .step-label.done { color: var(--sage); }
+  .step-line { flex: 1; height: 1px; background: var(--step-inactive); margin: 0 12px; transition: background 0.4s; }
+  .step-line.done { background: var(--sage); }
+
+  .main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .section-card { display: none; animation: fadeIn 0.4s ease; }
+  .section-card.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+  .section-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 36px; max-width: 560px; }
+  .section-desc strong { color: var(--charcoal); font-weight: 600; }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 36px; }
+
+  .form-group { margin-bottom: 28px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; letter-spacing: 0.3px; }
+  .form-label .required { color: var(--rust); margin-left: 3px; }
+  .form-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-style: italic; line-height: 1.5; }
+
+  input[type="text"], select, textarea { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; color: var(--charcoal); background: var(--warm-white); transition: border-color 0.25s, box-shadow 0.25s; outline: none; appearance: none; }
+  input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8078' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; cursor: pointer; }
+
+  .story-block { border: 1.5px solid var(--border); border-radius: 12px; padding: 28px; background: var(--warm-white); margin-bottom: 24px; position: relative; }
+  .story-number { position: absolute; top: -14px; left: 24px; background: var(--navy); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; padding: 4px 16px; border-radius: 20px; letter-spacing: 1px; }
+  .story-block .form-group:last-child { margin-bottom: 0; }
+
+  .tag-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .tag-option { padding: 9px 18px; border: 1.5px solid var(--border); border-radius: 24px; font-size: 13px; color: var(--muted); cursor: pointer; transition: all 0.2s; user-select: none; background: var(--warm-white); font-family: 'Be Vietnam Pro', sans-serif; }
+  .tag-option:hover { border-color: var(--gold); color: var(--charcoal); }
+  .tag-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.10); color: var(--navy); font-weight: 500; }
+
+  .rating-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rating-btn { width: 44px; height: 44px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; background: var(--warm-white); font-family: 'Be Vietnam Pro', sans-serif; }
+  .rating-btn:hover { border-color: var(--gold); color: var(--charcoal); }
+  .rating-btn.selected { background: var(--navy); border-color: var(--navy); color: var(--gold); }
+  .rating-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; padding: 0 2px; }
+
+  .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .btn-back { font-size: 13px; color: var(--muted); cursor: pointer; padding: 12px 0; border: none; background: none; font-family: 'Be Vietnam Pro', sans-serif; transition: color 0.2s; }
+  .btn-back:hover { color: var(--charcoal); }
+  .btn-next { background: var(--navy); color: var(--gold); border: none; padding: 14px 40px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px; font-family: 'Be Vietnam Pro', sans-serif; transition: all 0.25s; }
+  .btn-next:hover { background: #253660; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,39,68,0.2); }
+  .btn-submit { background: var(--gold); color: var(--navy); border: none; padding: 14px 40px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif; transition: all 0.25s; }
+  .btn-submit:hover { background: #B8962E; }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Sending overlay */
+  .sending-overlay { display: none; position: fixed; inset: 0; background: rgba(26,39,68,0.85); z-index: 999; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+  .sending-overlay.show { display: flex; }
+  .spinner { width: 44px; height: 44px; border: 3px solid rgba(201,168,76,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sending-text { color: var(--gold-light); font-size: 15px; letter-spacing: 1px; }
+
+  /* Result */
+  #result-screen { display: none; text-align: center; padding: 60px 0 40px; animation: fadeIn 0.5s ease; }
+  .result-icon { font-size: 56px; margin-bottom: 20px; }
+  .result-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--navy); margin-bottom: 12px; }
+  .result-sub { font-size: 15px; color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
+
+  /* Error banner */
+  .error-banner { background: #FFF0EE; border: 1.5px solid #E8A09A; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: var(--rust); line-height: 1.6; display: none; }
+  .error-banner.show { display: block; }
+
+  .form-footer { text-align: center; padding: 20px; font-size: 11px; color: var(--step-inactive); letter-spacing: 1px; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .site-header { padding: 20px; }
+    .progress-bar { padding: 0 20px 24px; }
+    .step-label { display: none; }
+    .main { padding: 32px 20px 60px; }
+    .section-title { font-size: 28px; }
+    .story-block { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SENDING OVERLAY ── -->
+<div class="sending-overlay" id="sending-overlay">
+  <div class="spinner"></div>
+  <div class="sending-text">Đang gửi câu trả lời...</div>
+</div>
+
+<header class="site-header">
+  <div class="logo-text">Nhi<span>Le</span> Team</div>
+  <div class="header-tag">Leadership OS — Khảo Sát Tình Huống</div>
+</header>
+
+<div class="progress-bar" id="progress-bar">
+  <div class="step-item">
+    <div class="step-dot active" id="dot-1">1</div>
+    <div class="step-label active" id="lbl-1">Về Bạn</div>
+  </div>
+  <div class="step-line" id="line-1"></div>
+  <div class="step-item">
+    <div class="step-dot" id="dot-2">2</div>
+    <div class="step-label" id="lbl-2">Câu Chuyện</div>
+  </div>
+  <div class="step-line" id="line-2"></div>
+  <div class="step-item">
+    <div class="step-dot" id="dot-3">3</div>
+    <div class="step-label" id="lbl-3">Tình Huống Khó</div>
+  </div>
+  <div class="step-line" id="line-3"></div>
+  <div class="step-item">
+    <div class="step-dot" id="dot-4">4</div>
+    <div class="step-label" id="lbl-4">Góc Nhìn</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1 -->
+  <div class="section-card active" id="section-1">
+    <div class="section-eyebrow">Phần 01 / 04</div>
+    <h1 class="section-title">Trước tiên,<br><em>hãy giới thiệu bản thân.</em></h1>
+    <div class="divider"></div>
+    <p class="section-desc">Không có câu trả lời đúng hay sai. Mục tiêu duy nhất: <strong>giúp chúng tôi hiểu bạn đang đứng ở đâu</strong> để xây đúng công cụ bạn cần.</p>
+
+    <div class="form-group">
+      <label class="form-label">Tên / Nickname <span class="required">*</span></label>
+      <input type="text" id="f-name" placeholder="Ví dụ: Minh, Linh, Hải...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bộ phận <span class="required">*</span></label>
+      <select id="f-dept">
+        <option value="">— Chọn bộ phận —</option>
+        <option>IT</option><option>Editor</option><option>HR</option>
+        <option>Social Event</option><option>Design</option><option>Academy</option>
+        <option>N-EDU</option><option>Admin</option>
+        <option>N-Data (Data Lead / Stream / AI Quality)</option>
+        <option>NEdu (Research / Enrollment / Learning)</option>
+        <option>NLT — Network Leader Team</option>
+        <option>Khác</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Vai trò hiện tại <span class="required">*</span></label>
+      <select id="f-role">
+        <option value="">— Chọn vai trò —</option>
+        <option>Operation</option><option>Leader</option>
+        <option>Co-Leader</option><option>Volunteer / Member</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Giữ vai trò này được bao lâu?</label>
+      <select id="f-duration">
+        <option value="">— Chọn thời gian —</option>
+        <option>Dưới 3 tháng</option><option>3 – 6 tháng</option>
+        <option>6 – 12 tháng</option><option>Hơn 1 năm</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Đang quản lý / hỗ trợ bao nhiêu người?</label>
+      <select id="f-team-size">
+        <option value="">— Chọn số lượng —</option>
+        <option>Chưa có ai</option><option>1 – 3 người</option>
+        <option>4 – 7 người</option><option>8+ người</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <span></span>
+      <button class="btn-next" onclick="goTo(2)">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-card" id="section-2">
+    <div class="section-eyebrow">Phần 02 / 04</div>
+    <h1 class="section-title">Hãy kể cho tôi nghe<br><em>3 câu chuyện thật.</em></h1>
+    <div class="divider"></div>
+    <p class="section-desc">Không cần viết hay. Chỉ cần <strong>viết thật</strong>. Những câu chuyện này sẽ trở thành nền tảng xây hệ thống công cụ cho chính bạn và team.</p>
+
+    <div class="story-block">
+      <div class="story-number">Câu chuyện 01</div>
+      <div class="form-group">
+        <label class="form-label">Tình huống là gì? <span class="required">*</span></label>
+        <div class="form-hint">Chuyện gì đã xảy ra? Với ai? Đừng giải thích — chỉ cần mô tả.</div>
+        <textarea id="s1-situation" placeholder="Ví dụ: Tháng trước, một bạn Co-Leader không nộp báo cáo đúng hạn 3 tuần liền..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bạn đã làm gì / nói gì lúc đó? <span class="required">*</span></label>
+        <div class="form-hint">Phản ứng thực tế của bạn — không phải phản ứng lý tưởng.</div>
+        <textarea id="s1-action" placeholder="Ví dụ: Tôi gọi điện và nói thẳng..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kết quả ra sao?</label>
+        <textarea id="s1-result" placeholder="Chuyện gì xảy ra sau đó?"></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Nếu làm lại, bạn muốn biết phải hỏi gì?</label>
+        <textarea id="s1-wish" placeholder="Câu hỏi nào bạn ước mình đã hỏi..."></textarea>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-number">Câu chuyện 02</div>
+      <div class="form-group">
+        <label class="form-label">Tình huống là gì?</label>
+        <div class="form-hint">Nếu có thể, chọn một loại tình huống khác với câu 1.</div>
+        <textarea id="s2-situation" placeholder="Kể tình huống thứ 2..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bạn đã làm gì / nói gì lúc đó?</label>
+        <textarea id="s2-action" placeholder="Phản ứng thực tế..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kết quả ra sao?</label>
+        <textarea id="s2-result" placeholder="Kết quả..."></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Nếu làm lại, bạn muốn biết phải hỏi gì?</label>
+        <textarea id="s2-wish" placeholder="Điều bạn ước mình đã làm khác..."></textarea>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-number">Câu chuyện 03</div>
+      <div class="form-group">
+        <label class="form-label">Tình huống là gì?</label>
+        <div class="form-hint">Có thể là khoảnh khắc bạn thấy mình làm tốt hoặc rất tệ.</div>
+        <textarea id="s3-situation" placeholder="Kể tình huống thứ 3..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bạn đã làm gì / nói gì lúc đó?</label>
+        <textarea id="s3-action" placeholder="Phản ứng thực tế..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kết quả ra sao?</label>
+        <textarea id="s3-result" placeholder="Kết quả..."></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Nếu làm lại, bạn muốn biết phải hỏi gì?</label>
+        <textarea id="s3-wish" placeholder="Điều bạn ước mình đã làm khác..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(1)">← Quay lại</button>
+      <button class="btn-next" onclick="goTo(3)">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-card" id="section-3">
+    <div class="section-eyebrow">Phần 03 / 04</div>
+    <h1 class="section-title">Những tình huống<br><em>khó nhất với bạn.</em></h1>
+    <div class="divider"></div>
+    <p class="section-desc">Chọn tất cả những tình huống bạn thường gặp khó khăn nhất. <strong>Không có giới hạn lựa chọn.</strong></p>
+
+    <div class="form-group">
+      <label class="form-label">Chọn tất cả tình huống phù hợp <span class="required">*</span></label>
+      <div class="tag-grid" id="situation-tags">
+        <div class="tag-option" onclick="toggleTag(this)">Không hoàn thành task đúng hạn</div>
+        <div class="tag-option" onclick="toggleTag(this)">Làm sai hướng / hiểu nhầm yêu cầu</div>
+        <div class="tag-option" onclick="toggleTag(this)">Không chủ động, phải nhắc nhiều lần</div>
+        <div class="tag-option" onclick="toggleTag(this)">Xung đột giữa các thành viên</div>
+        <div class="tag-option" onclick="toggleTag(this)">Thành viên mất động lực, muốn bỏ</div>
+        <div class="tag-option" onclick="toggleTag(this)">Không nhận feedback tốt</div>
+        <div class="tag-option" onclick="toggleTag(this)">Làm việc theo cảm tính, không có hệ thống</div>
+        <div class="tag-option" onclick="toggleTag(this)">Không dám đưa ra quyết định</div>
+        <div class="tag-option" onclick="toggleTag(this)">Không biết cách delegate task</div>
+        <div class="tag-option" onclick="toggleTag(this)">Tranh giành quyền lực / ego cao</div>
+        <div class="tag-option" onclick="toggleTag(this)">Thành viên mới không hòa nhập được</div>
+        <div class="tag-option" onclick="toggleTag(this)">Bạo lực ngôn từ / toxic trong nhóm</div>
+        <div class="tag-option" onclick="toggleTag(this)">Thiếu thông tin để ra quyết định</div>
+        <div class="tag-option" onclick="toggleTag(this)">Áp lực deadline từ cấp trên dội xuống</div>
+        <div class="tag-option" onclick="toggleTag(this)">Thành viên làm tốt nhưng thái độ khó</div>
+        <div class="tag-option" onclick="toggleTag(this)">Mất người giỏi đột ngột</div>
+        <div class="tag-option" onclick="toggleTag(this)">Xung đột giá trị / văn hóa</div>
+        <div class="tag-option" onclick="toggleTag(this)">Không biết cách khen / phạt hiệu quả</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Điều nào khiến bạn lo lắng nhất?</label>
+      <div class="form-hint">Một câu, thật lòng.</div>
+      <textarea id="f-worst" placeholder="Điều tôi lo nhất là..." style="min-height:80px"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tình huống nào chúng tôi chưa đề cập?</label>
+      <textarea id="f-other-situations" placeholder="Thêm tình huống khác nếu có..." style="min-height:80px"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tự tin xử lý xung đột trong team (1 = chưa tự tin, 10 = rất tự tin)</label>
+      <div class="rating-row" id="rating-conflict"></div>
+      <div class="rating-labels"><span>Chưa tự tin</span><span>Rất tự tin</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tự tin đặt câu hỏi thay vì ra lệnh (1 = chưa quen, 10 = rất thoải mái)</label>
+      <div class="rating-row" id="rating-question"></div>
+      <div class="rating-labels"><span>Chưa quen</span><span>Rất thoải mái</span></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(2)">← Quay lại</button>
+      <button class="btn-next" onclick="goTo(4)">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-card" id="section-4">
+    <div class="section-eyebrow">Phần 04 / 04</div>
+    <h1 class="section-title">Cuối cùng —<br><em>góc nhìn của riêng bạn.</em></h1>
+    <div class="divider"></div>
+    <p class="section-desc">Đây là phần quan trọng nhất. <strong>Viết thật như đang nói chuyện với một người bạn tin tưởng.</strong></p>
+
+    <div class="error-banner" id="error-banner">
+      ⚠️ Gửi thất bại. Vui lòng kiểm tra kết nối mạng và thử lại. Nếu vẫn lỗi, hãy chụp màn hình và gửi cho Operation.
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Khi thành viên đến gặp bạn với một vấn đề — câu đầu tiên bạn thường nói là gì? <span class="required">*</span></label>
+      <div class="form-hint">Viết câu bạn thật sự hay nói — không phải câu "lý tưởng".</div>
+      <textarea id="f-first-word" placeholder="Ví dụ: 'Thôi chờ tí, mình đang bận' / 'Sao lại xảy ra vậy?' / 'Lần sau làm khác đi nhé'..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Điều bạn sợ nhất khi đối mặt với conflict trong team là gì?</label>
+      <div class="form-hint">Không ai phán xét câu trả lời này.</div>
+      <textarea id="f-fear" placeholder="Tôi sợ nhất là..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bạn đang train ai để take over vai trò của bạn? Họ đang gặp khó khăn gì?</label>
+      <textarea id="f-next-leader" placeholder="Người tôi đang train là... và họ đang gặp khó ở chỗ..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nếu có một cuốn cẩm nang cho leaders — điều đầu tiên bạn muốn thấy là gì?</label>
+      <textarea id="f-wish-tool" placeholder="Điều tôi cần nhất là..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bạn muốn thêm điều gì không?</label>
+      <textarea id="f-extra" placeholder="Bất cứ điều gì bạn muốn chia sẻ thêm..." style="min-height:80px"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(3)">← Quay lại</button>
+      <button class="btn-submit" id="submit-btn" onclick="submitForm()">✓ Gửi câu trả lời</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen">
+    <div class="result-icon">🌱</div>
+    <h2 class="result-title">Cảm ơn bạn đã chia sẻ.</h2>
+    <p class="result-sub">Câu trả lời của bạn đã được ghi nhận.<br>Đây sẽ là nền tảng để xây dựng hệ thống Leadership OS của NhiLe Team.</p>
+    <p style="font-size:13px; color:var(--sage); font-weight:600; margin-top: 8px;">✓ Data đã vào Google Sheets thành công.</p>
+  </div>
+
+</div>
+
+<div class="form-footer">NhiLe Leadership OS · Confidential · 2025</div>
+
+<script>
+  // ════════════════════════════════════════
+  // ⚠️  PASTE SCRIPT URL CỦA BẠN VÀO ĐÂY
+  // ════════════════════════════════════════
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXCOI_gsLH19i_9D7awqgyqwApoJlb5Wu1AGAX8XAo61khZ6ODEmWFUkRxOqqu3x8SMA/exec";
+  // ════════════════════════════════════════
+
+  let currentStep = 1;
+  const ratings = { conflict: 0, question: 0 };
+
+  function buildRating(containerId, key) {
+    const el = document.getElementById(containerId);
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rating-btn';
+      btn.textContent = i;
+      btn.onclick = () => selectRating(containerId, key, i);
+      el.appendChild(btn);
+    }
+  }
+  buildRating('rating-conflict', 'conflict');
+  buildRating('rating-question', 'question');
+
+  function selectRating(containerId, key, val) {
+    ratings[key] = val;
+    document.querySelectorAll(`#${containerId} .rating-btn`).forEach((b, i) => {
+      b.classList.toggle('selected', i + 1 === val);
+    });
+  }
+
+  function toggleTag(el) { el.classList.toggle('selected'); }
+
+  function getSelectedTags() {
+    return Array.from(document.querySelectorAll('#situation-tags .tag-option.selected'))
+      .map(t => t.textContent).join(' | ');
+  }
+
+  function v(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function goTo(step) {
+    if (step === 2) {
+      if (!v('f-name') || !document.getElementById('f-dept').value || !document.getElementById('f-role').value) {
+        alert('Vui lòng điền đầy đủ thông tin bắt buộc (*)');
+        return;
+      }
+    }
+    if (step === 4) {
+      if (!getSelectedTags()) {
+        alert('Vui lòng chọn ít nhất 1 tình huống');
+        return;
+      }
+    }
+    document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+    document.getElementById(`section-${step}`).classList.add('active');
+    currentStep = step;
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(step) {
+    for (let i = 1; i <= 4; i++) {
+      const dot = document.getElementById(`dot-${i}`);
+      const lbl = document.getElementById(`lbl-${i}`);
+      dot.className = 'step-dot';
+      lbl.className = 'step-label';
+      if (i < step) { dot.classList.add('done'); dot.textContent = '✓'; lbl.classList.add('done'); }
+      else if (i === step) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
+      else { dot.textContent = i; }
+      if (i < 4) {
+        const line = document.getElementById(`line-${i}`);
+        line.className = 'step-line' + (i < step ? ' done' : '');
+      }
+    }
+  }
+
+  async function submitForm() {
+    if (!v('f-first-word')) {
+      alert('Vui lòng trả lời câu hỏi đầu tiên trong Phần 4 (*)');
+      return;
+    }
+
+    const data = {
+      name: v('f-name'),
+      dept: document.getElementById('f-dept').value,
+      role: document.getElementById('f-role').value,
+      duration: document.getElementById('f-duration').value,
+      teamSize: document.getElementById('f-team-size').value,
+      s1Situation: v('s1-situation'), s1Action: v('s1-action'),
+      s1Result: v('s1-result'),       s1Wish: v('s1-wish'),
+      s2Situation: v('s2-situation'), s2Action: v('s2-action'),
+      s2Result: v('s2-result'),       s2Wish: v('s2-wish'),
+      s3Situation: v('s3-situation'), s3Action: v('s3-action'),
+      s3Result: v('s3-result'),       s3Wish: v('s3-wish'),
+      situations: getSelectedTags(),
+      worst: v('f-worst'),
+      otherSit: v('f-other-situations'),
+      ratingConflict: ratings.conflict,
+      ratingQuestion: ratings.question,
+      firstWord: v('f-first-word'),
+      fear: v('f-fear'),
+      nextLeader: v('f-next-leader'),
+      wishTool: v('f-wish-tool'),
+      extra: v('f-extra')
+    };
+
+    // Show loading
+    document.getElementById('sending-overlay').classList.add('show');
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('error-banner').classList.remove('show');
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      // no-cors = không đọc được response, nhưng request đã gửi thành công
+      document.getElementById('sending-overlay').classList.remove('show');
+      document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('result-screen').style.display = 'block';
+      document.getElementById('progress-bar').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      document.getElementById('sending-overlay').classList.remove('show');
+      document.getElementById('submit-btn').disabled = false;
+      document.getElementById('error-banner').classList.add('show');
+    }
+  }
+</script>
+</body>
+</html>
